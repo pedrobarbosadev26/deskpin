@@ -32,16 +32,26 @@ sudo apt install python3-gi gir1.2-gtk-3.0
 Open the terminal in the project directory and run:
 
 ```bash
-/usr/bin/python3 main.py
+./run.sh
 ```
 
 **4. Add the application to the Ubuntu menu (optional)**
 
 ```bash
-/usr/bin/python3 instalar.py
+./install.sh
 ```
 
-After this step, the application can be found and launched directly from the Ubuntu application menu, without using the terminal.
+Search for **DeskPin** in the Ubuntu application menu. The launcher uses the icon and code in this project directory. Run the installer again if you move the directory.
+
+## 🗑️ Uninstall
+
+Open a terminal in the project directory and run:
+
+```bash
+./uninstall.sh
+```
+
+This removes DeskPin from your Ubuntu application menu without sudo. It keeps the project files and any desktop shortcuts you created. To remove the source files too, delete the project directory after running the script.
 
 ## 📁 Project Structure
 
@@ -49,15 +59,19 @@ After this step, the application can be found and launched directly from the Ubu
 deskpin/
 ├── app/
 │   ├── __init__.py
+│   ├── branding.py
 │   ├── catalog.py
 │   ├── shortcuts.py
 │   └── window.py
+├── assets/
+│   └── deskpin.svg
 ├── tests/
 │   └── test_app.py
 ├── main.py
-├── executar.sh
-├── instalar.py
-├── instalar.sh
+├── run.sh
+├── install.py
+├── install.sh
+├── uninstall.sh
 └── README.md
 ```
 
