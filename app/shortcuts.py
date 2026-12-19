@@ -1,4 +1,4 @@
-"""Cópia segura de atalhos, sem executar o aplicativo selecionado."""
+"""Copy shortcuts safely without launching the selected application."""
 from dataclasses import dataclass
 from pathlib import Path
 import os
@@ -16,18 +16,18 @@ class CopyResult:
 def desktop_directory():
     path = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DESKTOP)
     if not path:
-        raise RuntimeError("A pasta Área de Trabalho não está configurada.")
+        raise RuntimeError("The desktop folder is not configured.")
     return Path(path)
 
 
 def copy_shortcut(source, destination_dir=None):
     source = Path(source)
     if source.suffix != ".desktop" or not source.is_file():
-        raise ValueError("Arquivo de atalho inválido.")
+        raise ValueError("Invalid shortcut file.")
     directory = Path(destination_dir) if destination_dir is not None else desktop_directory()
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / source.name
-    # Criação exclusiva evita sobrescrita, inclusive de links simbólicos.
+    # Exclusive creation prevents overwriting files and symbolic links.
     with source.open("rb") as original:
         with target.open("xb") as copy:
             try:

@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 cd -- "$(dirname -- "$0")"
-exec /usr/bin/python3 instalar.py
+exec /usr/bin/python3 install.py

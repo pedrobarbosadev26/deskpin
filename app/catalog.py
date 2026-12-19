@@ -1,4 +1,4 @@
-"""Descoberta de aplicativos e pesquisa."""
+"""Application discovery and search."""
 from dataclasses import dataclass
 from pathlib import Path
 import unicodedata
@@ -35,7 +35,7 @@ def search(applications, query):
 
 
 def discover():
-    """Respeita a visibilidade do menu e complementa Snap/Flatpak."""
+    """Find visible applications, including Snap and Flatpak entries."""
     entries = list(Gio.AppInfo.get_all())
     directories = [
         Path("/usr/share/applications"),
@@ -44,7 +44,7 @@ def discover():
         Path("/var/lib/flatpak/exports/share/applications"),
         Path.home() / ".local/share/flatpak/exports/share/applications",
     ]
-    # O GIO normalmente encontra também os diretórios XDG adicionais.
+    # GIO may already include entries from additional XDG directories.
     known = {entry.get_id() for entry in entries}
     for directory in directories:
         for path in sorted(directory.glob("*.desktop")):
